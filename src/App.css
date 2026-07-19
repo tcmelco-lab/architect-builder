@@ -252,6 +252,7 @@
   background-image:
     radial-gradient(circle, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
   background-size: 20px 20px;
+  perspective: 1200px;
 }
 
 .canvas-placeholder {
@@ -296,6 +297,38 @@
   cursor: move;
   transition: border-color 0.15s, box-shadow 0.15s;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
+
+.placed-element.dropping {
+  animation: drop3d 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes drop3d {
+  0% {
+    opacity: 0;
+    transform: perspective(800px) rotateX(-90deg) translateY(-60px) scale(0.4);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  40% {
+    opacity: 1;
+    transform: perspective(800px) rotateX(20deg) translateY(10px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+  60% {
+    transform: perspective(800px) rotateX(-10deg) translateY(-5px) scale(0.98);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  }
+  80% {
+    transform: perspective(800px) rotateX(5deg) translateY(2px) scale(1.01);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(800px) rotateX(0deg) translateY(0) scale(1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
 }
 
 .placed-element:hover {
@@ -319,6 +352,1461 @@
   margin-top: 2px;
 }
 
+/* ============================================
+   3D Element Animations - Real-life simulations
+   ============================================ */
+
+.placed-icon {
+  display: inline-block;
+  transform-style: preserve-3d;
+}
+
+/* --- WATERPARK --- */
+
+/* Swimming Pool: gentle water ripple */
+.anim-pool {
+  animation: pool-ripple 3s ease-in-out infinite;
+}
+@keyframes pool-ripple {
+  0%, 100% { transform: perspective(200px) rotateX(0deg) scaleY(1); }
+  25% { transform: perspective(200px) rotateX(2deg) scaleY(0.97); }
+  50% { transform: perspective(200px) rotateX(-1deg) scaleY(1.02); }
+  75% { transform: perspective(200px) rotateX(1deg) scaleY(0.99); }
+}
+
+/* Water Slide: cart going down the slide */
+.anim-slide {
+  animation: slide-down 2s ease-in-out infinite;
+}
+@keyframes slide-down {
+  0% { transform: perspective(300px) translateY(-6px) rotateX(-15deg); }
+  50% { transform: perspective(300px) translateY(6px) rotateX(10deg); }
+  100% { transform: perspective(300px) translateY(-6px) rotateX(-15deg); }
+}
+
+/* Lazy River: slow floating drift */
+.anim-lazy-river {
+  animation: lazy-float 5s ease-in-out infinite;
+}
+@keyframes lazy-float {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(3px) rotate(2deg); }
+  50% { transform: translateX(0px) rotate(0deg); }
+  75% { transform: translateX(-3px) rotate(-2deg); }
+}
+
+/* Fountain: water shooting up and falling */
+.anim-fountain {
+  animation: fountain-spout 1.5s ease-out infinite;
+}
+@keyframes fountain-spout {
+  0% { transform: perspective(200px) translateY(0) scaleY(1); }
+  30% { transform: perspective(200px) translateY(-8px) scaleY(1.15); }
+  60% { transform: perspective(200px) translateY(-4px) scaleY(1.05); }
+  100% { transform: perspective(200px) translateY(0) scaleY(1); }
+}
+
+/* Wave Pool: rolling waves */
+.anim-wave-pool {
+  animation: wave-roll 2.5s ease-in-out infinite;
+}
+@keyframes wave-roll {
+  0%, 100% { transform: perspective(250px) rotateY(0deg) skewX(0deg); }
+  25% { transform: perspective(250px) rotateY(3deg) skewX(2deg); }
+  50% { transform: perspective(250px) rotateY(0deg) skewX(0deg); }
+  75% { transform: perspective(250px) rotateY(-3deg) skewX(-2deg); }
+}
+
+/* Splash Pad: bouncing water splashes */
+.anim-splash-pad {
+  animation: splash-bounce 0.8s ease-in-out infinite alternate;
+}
+@keyframes splash-bounce {
+  0% { transform: scale(1) translateY(0); }
+  100% { transform: scale(1.1) translateY(-4px); }
+}
+
+/* Diving Board: springboard flex */
+.anim-diving-board {
+  animation: board-flex 1.8s ease-in-out infinite;
+}
+@keyframes board-flex {
+  0%, 100% { transform: perspective(200px) rotateX(0deg); }
+  30% { transform: perspective(200px) rotateX(8deg); }
+  50% { transform: perspective(200px) rotateX(-12deg); }
+  70% { transform: perspective(200px) rotateX(4deg); }
+}
+
+/* Cabana: gentle breeze sway */
+.anim-cabana {
+  animation: cabana-sway 4s ease-in-out infinite;
+}
+@keyframes cabana-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+/* Snack Bar: steam rising */
+.anim-snack-bar {
+  animation: steam-rise 2s ease-in-out infinite;
+}
+@keyframes steam-rise {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-3px) scale(1.03); opacity: 0.9; }
+}
+
+/* Palm Tree: wind blowing */
+.anim-tree {
+  animation: palm-wind 3.5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+@keyframes palm-wind {
+  0%, 100% { transform: rotate(0deg) skewX(0deg); }
+  25% { transform: rotate(3deg) skewX(1deg); }
+  75% { transform: rotate(-2deg) skewX(-0.5deg); }
+}
+
+/* --- HOUSE --- */
+
+/* Bedroom: gentle breathing/sleeping pulse */
+.anim-bedroom {
+  animation: sleep-breathe 4s ease-in-out infinite;
+}
+@keyframes sleep-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* Bathroom: shower steam */
+.anim-bathroom {
+  animation: shower-steam 2s ease-in-out infinite;
+}
+@keyframes shower-steam {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-4px); opacity: 0.85; }
+}
+
+/* Kitchen: cooking flame flicker */
+.anim-kitchen {
+  animation: flame-flicker 0.4s ease-in-out infinite alternate;
+}
+@keyframes flame-flicker {
+  0% { transform: scale(1) rotate(-1deg); }
+  100% { transform: scale(1.05) rotate(1deg); }
+}
+
+/* Living Room: TV glow pulse */
+.anim-living-room {
+  animation: tv-glow 3s ease-in-out infinite;
+}
+@keyframes tv-glow {
+  0%, 100% { transform: perspective(200px) rotateY(0deg); filter: brightness(1); }
+  50% { transform: perspective(200px) rotateY(1deg); filter: brightness(1.1); }
+}
+
+/* Garage: door opening/closing */
+.anim-garage {
+  animation: garage-door 5s ease-in-out infinite;
+}
+@keyframes garage-door {
+  0%, 80%, 100% { transform: perspective(300px) rotateX(0deg); }
+  40%, 60% { transform: perspective(300px) rotateX(-15deg); }
+}
+
+/* Garden: flowers growing/blooming */
+.anim-garden {
+  animation: flower-bloom 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+@keyframes flower-bloom {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.05) rotate(2deg); }
+  75% { transform: scale(0.98) rotate(-1deg); }
+}
+
+/* Front Door: slight creak open */
+.anim-door {
+  animation: door-creak 6s ease-in-out infinite;
+  transform-origin: left center;
+}
+@keyframes door-creak {
+  0%, 70%, 100% { transform: perspective(400px) rotateY(0deg); }
+  30%, 50% { transform: perspective(400px) rotateY(-25deg); }
+}
+
+/* Window: light shimmer */
+.anim-window {
+  animation: window-shimmer 3s ease-in-out infinite;
+}
+@keyframes window-shimmer {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.01); filter: brightness(1.2); }
+}
+
+/* Roof: subtle settle */
+.anim-roof {
+  animation: roof-settle 5s ease-in-out infinite;
+}
+@keyframes roof-settle {
+  0%, 100% { transform: perspective(300px) rotateX(0deg) translateY(0); }
+  50% { transform: perspective(300px) rotateX(1deg) translateY(-1px); }
+}
+
+/* Chimney: smoke puff */
+.anim-chimney {
+  animation: smoke-puff 2.5s ease-out infinite;
+}
+@keyframes smoke-puff {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-6px) scale(1.15); opacity: 0.7; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* --- AMUSEMENT PARK --- */
+
+/* Roller Coaster: going over the hill */
+.anim-roller-coaster {
+  animation: coaster-hill 2.5s ease-in-out infinite;
+}
+@keyframes coaster-hill {
+  0%, 100% { transform: perspective(300px) rotateX(0deg) translateY(0); }
+  25% { transform: perspective(300px) rotateX(-20deg) translateY(-8px); }
+  50% { transform: perspective(300px) rotateX(15deg) translateY(4px); }
+  75% { transform: perspective(300px) rotateX(-5deg) translateY(-2px); }
+}
+
+/* Ferris Wheel: handled by custom scene */
+.anim-ferris-wheel {
+  animation: none;
+}
+
+/* Carousel: spinning with slight tilt */
+.anim-carousel {
+  animation: carousel-spin 4s linear infinite;
+}
+@keyframes carousel-spin {
+  0% { transform: perspective(300px) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: perspective(300px) rotateY(360deg) rotateZ(0deg); }
+}
+
+/* Bumper Cars: erratic bouncing */
+.anim-bumper-cars {
+  animation: bumper-hit 1.2s ease-in-out infinite;
+}
+@keyframes bumper-hit {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(3px, -2px) rotate(4deg); }
+  40% { transform: translate(-2px, 1px) rotate(-3deg); }
+  60% { transform: translate(2px, 2px) rotate(2deg); }
+  80% { transform: translate(-1px, -1px) rotate(-2deg); }
+}
+
+/* Haunted House: handled by custom scene */
+.anim-haunted-house {
+  animation: none;
+}
+
+/* Cotton Candy: spinning on stick */
+.anim-cotton-candy {
+  animation: candy-spin 3s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+@keyframes candy-spin {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(5deg) scale(1.03); }
+  75% { transform: rotate(-5deg) scale(0.97); }
+}
+
+/* Ticket Booth: window sliding */
+.anim-ticket-booth {
+  animation: booth-serve 4s ease-in-out infinite;
+}
+@keyframes booth-serve {
+  0%, 60%, 100% { transform: perspective(200px) rotateY(0deg); }
+  30%, 50% { transform: perspective(200px) rotateY(5deg) scale(1.02); }
+}
+
+/* Balloons: floating up gently */
+.anim-balloon {
+  animation: balloon-float 3s ease-in-out infinite;
+}
+@keyframes balloon-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-6px) rotate(3deg); }
+  50% { transform: translateY(-3px) rotate(-2deg); }
+  75% { transform: translateY(-7px) rotate(1deg); }
+}
+
+/* Arcade: screen flashing */
+.anim-arcade {
+  animation: arcade-flash 1.5s steps(3) infinite;
+}
+@keyframes arcade-flash {
+  0%, 100% { filter: brightness(1) hue-rotate(0deg); transform: scale(1); }
+  33% { filter: brightness(1.2) hue-rotate(30deg); transform: scale(1.02); }
+  66% { filter: brightness(0.9) hue-rotate(-20deg); transform: scale(0.99); }
+}
+
+/* Stage: curtain open/spotlight */
+.anim-stage {
+  animation: stage-spotlight 4s ease-in-out infinite;
+}
+@keyframes stage-spotlight {
+  0%, 100% { transform: perspective(300px) rotateY(0deg); filter: brightness(1); }
+  25% { transform: perspective(300px) rotateY(-3deg); filter: brightness(1.15); }
+  50% { transform: perspective(300px) rotateY(0deg); filter: brightness(1.3); }
+  75% { transform: perspective(300px) rotateY(3deg); filter: brightness(1.15); }
+}
+
+/* ============================================
+   Arcade Scene - 2 kids playing Asteroids
+   ============================================ */
+
+.placed-element.no-bg {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.placed-element.no-bg.selected {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+}
+
+.arcade-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
+}
+
+/* === CABINET === */
+.arcade-cabinet {
+  position: relative;
+  width: 32px;
+  height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.arcade-marquee {
+  width: 30px;
+  height: 7px;
+  background: linear-gradient(180deg, #1a0533, #3d0f7a);
+  border-radius: 3px 3px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  color: #fff;
+  text-shadow: 0 0 2px #a855f7, 0 0 4px #7c3aed;
+  border: 1px solid #4c1d95;
+  border-bottom: none;
+}
+
+.arcade-screen {
+  width: 26px;
+  height: 22px;
+  background: #000;
+  border: 2px solid #1f1f1f;
+  border-radius: 1px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 4px rgba(0, 255, 100, 0.1), 0 0 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Asteroids game elements */
+.ship {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-bottom: 5px solid #fff;
+  transform: translateX(-50%);
+  animation: ship-thrust 0.4s ease-in-out infinite alternate;
+}
+
+.ship::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: -1px;
+  width: 2px;
+  height: 3px;
+  background: #ff6600;
+  opacity: 0.8;
+  animation: thrust-flicker 0.15s steps(2) infinite;
+}
+
+@keyframes ship-thrust {
+  0% { transform: translateX(-50%) translateY(0); }
+  100% { transform: translateX(-50%) translateY(-1px); }
+}
+
+@keyframes thrust-flicker {
+  0% { opacity: 0.5; height: 2px; }
+  100% { opacity: 1; height: 3px; }
+}
+
+.asteroid {
+  position: absolute;
+  border: 1px solid #aaa;
+  border-radius: 30% 70% 50% 40%;
+  background: transparent;
+}
+
+.asteroid.a1 {
+  width: 6px;
+  height: 5px;
+  top: 2px;
+  left: 3px;
+  animation: ast-drift-1 3s linear infinite;
+}
+
+.asteroid.a2 {
+  width: 4px;
+  height: 4px;
+  top: 5px;
+  right: 4px;
+  border-radius: 50% 30% 60% 40%;
+  animation: ast-drift-2 2.5s linear infinite;
+}
+
+.asteroid.a3 {
+  width: 5px;
+  height: 4px;
+  top: 10px;
+  left: 6px;
+  border-radius: 40% 60% 30% 70%;
+  animation: ast-drift-3 4s linear infinite;
+}
+
+.asteroid.a4 {
+  width: 3px;
+  height: 3px;
+  top: 3px;
+  left: 14px;
+  border-radius: 50%;
+  animation: ast-drift-4 2s linear infinite;
+}
+
+@keyframes ast-drift-1 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(8px, 10px) rotate(360deg); }
+}
+
+@keyframes ast-drift-2 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-6px, 8px) rotate(-270deg); }
+}
+
+@keyframes ast-drift-3 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(4px, -12px) rotate(180deg); }
+}
+
+@keyframes ast-drift-4 {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-5px, 6px); }
+}
+
+.bullet {
+  position: absolute;
+  width: 1px;
+  height: 3px;
+  background: #fff;
+  border-radius: 1px;
+}
+
+.bullet.b1 {
+  bottom: 14px;
+  left: 50%;
+  animation: bullet-fly 0.6s linear infinite;
+}
+
+.bullet.b2 {
+  bottom: 18px;
+  left: 45%;
+  animation: bullet-fly 0.6s linear 0.3s infinite;
+}
+
+@keyframes bullet-fly {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-14px); opacity: 0; }
+}
+
+/* Control panel */
+.arcade-panel {
+  width: 30px;
+  height: 9px;
+  background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+  border: 1px solid #333;
+  border-top: 1px solid #444;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3px;
+  margin-top: -1px;
+}
+
+.joystick {
+  width: 3px;
+  height: 5px;
+  background: linear-gradient(180deg, #111, #333);
+  border-radius: 1px;
+  position: relative;
+  animation: joy-move 1s ease-in-out infinite;
+}
+
+.joystick::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -0.5px;
+  width: 4px;
+  height: 3px;
+  background: #222;
+  border-radius: 50%;
+}
+
+@keyframes joy-move {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+.btn-cluster {
+  display: flex;
+  gap: 2px;
+}
+
+.cab-btn {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+}
+
+.btn-fire {
+  background: radial-gradient(circle at 30% 30%, #ff6666, #cc0000);
+  box-shadow: 0 0 1px #ff0000;
+  animation: btn-press 0.3s ease-in-out infinite alternate;
+}
+
+.btn-thrust {
+  background: radial-gradient(circle at 30% 30%, #66ff66, #009900);
+  box-shadow: 0 0 1px #00ff00;
+  animation: btn-press 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes btn-press {
+  0% { transform: scale(1); }
+  100% { transform: scale(0.8); }
+}
+
+.arcade-base {
+  width: 32px;
+  height: 14px;
+  background: linear-gradient(180deg, #1f1f1f 0%, #0d0d0d 60%, #1a1a1a 100%);
+  border-radius: 0 0 2px 2px;
+  border: 1px solid #2a2a2a;
+  border-top: none;
+  margin-top: -1px;
+}
+
+.arcade-legs {
+  display: flex;
+  justify-content: space-between;
+  width: 26px;
+}
+
+.cab-leg {
+  width: 3px;
+  height: 5px;
+  background: linear-gradient(180deg, #1a1a1a, #0a0a0a);
+  border-radius: 0 0 1px 1px;
+}
+
+/* === KIDS === */
+.arcade-kid {
+  position: absolute;
+  bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+.kid-left {
+  left: 2px;
+  animation: kid-bounce-l 1.2s ease-in-out infinite;
+}
+
+.kid-right {
+  right: 2px;
+  animation: kid-bounce-r 1.5s ease-in-out infinite;
+}
+
+/* Hair */
+.kid-hair {
+  width: 10px;
+  height: 5px;
+  border-radius: 5px 5px 0 0;
+  position: relative;
+  z-index: 2;
+  margin-bottom: -2px;
+}
+
+.hair-left {
+  background: #5a3825;
+  width: 11px;
+  height: 4px;
+}
+
+.hair-right {
+  background: #1a1a1a;
+  height: 5px;
+  border-radius: 5px 5px 2px 2px;
+}
+
+/* Head */
+.kid-head {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.head-left {
+  background: radial-gradient(circle at 40% 35%, #ffe0bd, #f5c89a);
+}
+
+.head-right {
+  background: radial-gradient(circle at 40% 35%, #a0724a, #8d5524);
+}
+
+.kid-ear {
+  position: absolute;
+  width: 3px;
+  height: 4px;
+  border-radius: 50%;
+  top: 3px;
+}
+
+.kid-left .kid-ear {
+  left: -1px;
+  background: #f5c89a;
+}
+
+.kid-right .kid-ear {
+  right: -1px;
+  background: #8d5524;
+}
+
+.kid-eye {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #222;
+  border-radius: 50%;
+  top: 4px;
+}
+
+.kid-left .kid-eye {
+  right: 2px;
+}
+
+.kid-right .kid-eye {
+  left: 2px;
+}
+
+/* Neck */
+.kid-neck {
+  width: 4px;
+  height: 2px;
+}
+
+.kid-left .kid-neck {
+  background: #f5c89a;
+}
+
+.kid-right .kid-neck {
+  background: #8d5524;
+}
+
+/* Torso */
+.kid-torso {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px 2px 0 0;
+  position: relative;
+}
+
+.torso-left {
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+}
+
+.torso-right {
+  background: linear-gradient(180deg, #ef4444, #dc2626);
+}
+
+/* Arms */
+.kid-arm {
+  position: absolute;
+  width: 4px;
+  height: 9px;
+  border-radius: 2px;
+  top: 1px;
+  transform-origin: top center;
+}
+
+.arm-l-left {
+  left: -3px;
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+  animation: arm-play-l 0.4s ease-in-out infinite alternate;
+}
+
+.arm-r-left {
+  right: -3px;
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+  animation: arm-play-r 0.35s ease-in-out infinite alternate;
+}
+
+.arm-l-right {
+  left: -3px;
+  background: linear-gradient(180deg, #ef4444, #dc2626);
+  animation: arm-play-l 0.45s ease-in-out infinite alternate;
+}
+
+.arm-r-right {
+  right: -3px;
+  background: linear-gradient(180deg, #ef4444, #dc2626);
+  animation: arm-play-r 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes arm-play-l {
+  0% { transform: rotate(20deg); }
+  100% { transform: rotate(35deg); }
+}
+
+@keyframes arm-play-r {
+  0% { transform: rotate(-20deg); }
+  100% { transform: rotate(-35deg); }
+}
+
+/* Legs */
+.kid-legs {
+  display: flex;
+  gap: 2px;
+}
+
+.kid-leg {
+  width: 4px;
+  height: 8px;
+  border-radius: 0 0 2px 2px;
+}
+
+.leg-left-color {
+  background: linear-gradient(180deg, #1e3a5f, #1e40af);
+}
+
+.leg-right-color {
+  background: linear-gradient(180deg, #1e3a5f, #1e40af);
+}
+
+/* Bounce animations */
+@keyframes kid-bounce-l {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes kid-bounce-r {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-2px); }
+}
+
+/* ============================================
+   Haunted House Scene — 3D Isometric SVG
+   ============================================ */
+
+.hh-scene-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hh-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Window glow flicker */
+.hh3d-win-blink {
+  animation: hh3d-flicker 4s ease-in-out infinite;
+}
+
+.hh3d-win-blink2 {
+  animation: hh3d-flicker 4s ease-in-out 2s infinite;
+}
+
+@keyframes hh3d-flicker {
+  0%, 85%, 100% { opacity: 1; }
+  88% { opacity: 0.3; }
+  90% { opacity: 0.9; }
+  92% { opacity: 0.4; }
+  95% { opacity: 1; }
+}
+
+/* Bat flying */
+.hh3d-bat {
+  animation: hh3d-bat-fly 5s ease-in-out infinite;
+}
+
+@keyframes hh3d-bat-fly {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(6px, -4px) rotate(-5deg); }
+  50% { transform: translate(12px, -1px) rotate(3deg); }
+  75% { transform: translate(6px, 3px) rotate(-2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* Ghost floating */
+.hh3d-ghost {
+  animation: hh3d-ghost-float 16s ease-in-out infinite;
+}
+
+@keyframes hh3d-ghost-float {
+  0%, 60% { opacity: 0; transform: translateY(10px); }
+  65% { opacity: 0.8; transform: translateY(0); }
+  72% { opacity: 1; transform: translateY(-2px) translateX(1px); }
+  80% { opacity: 0.9; transform: translateY(-4px) translateX(-1px); }
+  88% { opacity: 0.4; transform: translateY(-8px) scale(0.9); }
+  95%, 100% { opacity: 0; transform: translateY(-12px) scale(0.7); }
+}
+
+/* Skeleton rises and chases */
+.hh3d-skeleton {
+  animation: hh3d-sk-move 16s ease-in-out infinite;
+}
+
+@keyframes hh3d-sk-move {
+  0% { transform: translateY(12px); opacity: 0; }
+  10% { transform: translateY(4px); opacity: 0.7; }
+  16% { transform: translateY(0); opacity: 1; }
+  24% { transform: translateX(0); }
+  32% { transform: translateX(10px); }
+  42% { transform: translateX(25px); }
+  52% { transform: translateX(38px); }
+  58% { transform: translateX(38px); }
+  66% { transform: translateX(25px); }
+  76% { transform: translateX(8px); }
+  84% { transform: translateX(0); opacity: 1; }
+  92% { transform: translateY(6px); opacity: 0.5; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+
+.hh3d-sk-arm-l {
+  animation: hh3d-sk-arm 0.5s ease-in-out infinite alternate;
+  transform-origin: 13.5px 45.5px;
+}
+
+.hh3d-sk-arm-r {
+  animation: hh3d-sk-arm 0.5s ease-in-out 0.25s infinite alternate;
+  transform-origin: 14.5px 45.5px;
+}
+
+@keyframes hh3d-sk-arm {
+  0% { transform: rotate(-10deg); }
+  100% { transform: rotate(10deg); }
+}
+
+/* Werewolf run */
+.hh3d-wolf {
+  animation: hh3d-wf-move 16s ease-in-out infinite;
+}
+
+@keyframes hh3d-wf-move {
+  0%, 14% { transform: translateX(0) scaleX(1); opacity: 0; }
+  18% { opacity: 1; transform: translateX(0) scaleX(1); }
+  22% { transform: translateX(-3px) scaleX(1); opacity: 1; }
+  26% { transform: translateX(4px) scaleX(1); }
+  34% { transform: translateX(18px) scaleX(1); }
+  42% { transform: translateX(32px) scaleX(1); }
+  48% { transform: translateX(38px) scaleX(1); }
+  52% { transform: translateX(32px) scaleX(-1); }
+  56% { transform: translateX(22px) scaleX(-1); }
+  60% { transform: translateX(14px) scaleX(-1); }
+  63% { transform: translateX(14px) scaleX(-1); opacity: 1; }
+  67% { transform: translateX(14px) scaleX(-1); opacity: 0; }
+  68%, 100% { opacity: 0; }
+}
+
+.hh3d-wf-leg1 { animation: hh3d-wf-leg-a 0.3s ease-in-out infinite alternate; }
+.hh3d-wf-leg2 { animation: hh3d-wf-leg-b 0.3s ease-in-out infinite alternate; }
+.hh3d-wf-leg3 { animation: hh3d-wf-leg-b 0.3s ease-in-out infinite alternate; }
+.hh3d-wf-leg4 { animation: hh3d-wf-leg-a 0.3s ease-in-out infinite alternate; }
+
+@keyframes hh3d-wf-leg-a {
+  0% { transform: translateX(-0.5px) rotate(6deg); }
+  100% { transform: translateX(0.5px) rotate(-6deg); }
+}
+
+@keyframes hh3d-wf-leg-b {
+  0% { transform: translateX(0.5px) rotate(-6deg); }
+  100% { transform: translateX(-0.5px) rotate(6deg); }
+}
+
+/* Chimney smoke */
+.hh3d-smoke1 {
+  animation: hh3d-smoke 3.5s ease-out infinite;
+}
+
+.hh3d-smoke2 {
+  animation: hh3d-smoke 3.5s ease-out 1.5s infinite;
+}
+
+@keyframes hh3d-smoke {
+  0% { transform: translateY(0) scale(1); opacity: 0.3; }
+  50% { transform: translateY(-4px) scale(1.5); opacity: 0.2; }
+  100% { transform: translateY(-8px) scale(2); opacity: 0; }
+}
+
+/* Pumpkin subtle bob */
+.hh3d-pumpkin {
+  animation: hh3d-bob 3s ease-in-out infinite;
+}
+
+@keyframes hh3d-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.5px); }
+}
+
+/* ============================================
+   Ferris Wheel SVG Scene Animations
+   ============================================ */
+
+.fw3d-wheel {
+  animation: fw3d-spin 14s linear infinite;
+}
+
+@keyframes fw3d-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.fw3d-gondola {
+  animation: fw3d-counter 14s linear infinite;
+  transform-origin: 0 0;
+}
+
+@keyframes fw3d-counter {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.fw3d-light { animation: fw3d-blink 1.2s ease-in-out infinite; }
+.fwl1 { animation-delay: 0s; }
+.fwl2 { animation-delay: 0.2s; }
+.fwl3 { animation-delay: 0.4s; }
+.fwl4 { animation-delay: 0.6s; }
+.fwl5 { animation-delay: 0.8s; }
+.fwl6 { animation-delay: 1.0s; }
+
+@keyframes fw3d-blink {
+  0%, 100% { opacity: 1; fill: #ffe066; }
+  50% { opacity: 0.6; fill: #ff66aa; }
+}
+
+/* ============================================
+   Arcade SVG Scene Animations
+   ============================================ */
+
+.arc-screen-flash {
+  animation: arc-flash 2s steps(4) infinite;
+}
+
+@keyframes arc-flash {
+  0%, 100% { opacity: 1; }
+  25% { opacity: 0.85; }
+  50% { opacity: 1; }
+  75% { opacity: 0.9; }
+}
+
+.arc-kid-l {
+  animation: arc-bounce-l 1s ease-in-out infinite;
+}
+
+.arc-kid-r {
+  animation: arc-bounce-r 1.2s ease-in-out infinite;
+}
+
+@keyframes arc-bounce-l {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+
+@keyframes arc-bounce-r {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-1.5px); }
+}
+
+/* ============================================
+   Ferris Wheel Scene — Realistic
+   ============================================ */
+
+.ferris-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Back support (depth layer) */
+.fw-support-back {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  width: 2px;
+  height: 50px;
+  background: #3a3a3a;
+  transform: translateX(-50%);
+  opacity: 0.4;
+  z-index: 0;
+}
+
+/* === SPINNING WHEEL === */
+.fw-wheel {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 62px;
+  height: 62px;
+  transform: translateX(-50%);
+  animation: fw-spin 14s linear infinite;
+  z-index: 2;
+}
+
+@keyframes fw-spin {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* Outer structural ring */
+.fw-outer-ring {
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid #5c5c5c;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 2px rgba(0,0,0,0.4),
+    0 0 4px rgba(255, 220, 100, 0.15);
+}
+
+/* Inner ring for structural realism */
+.fw-inner-ring {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #6a6a6a;
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+/* Spokes — radiate from center */
+.fw-spoke {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.5px;
+  height: 30px;
+  background: linear-gradient(180deg, #7a7a7a 0%, #4a4a4a 100%);
+  transform-origin: 0 0;
+  border-radius: 1px;
+}
+
+.fw-spoke.fws1 { transform: rotate(0deg); }
+.fw-spoke.fws2 { transform: rotate(45deg); }
+.fw-spoke.fws3 { transform: rotate(90deg); }
+.fw-spoke.fws4 { transform: rotate(135deg); }
+.fw-spoke.fws5 { transform: rotate(180deg); }
+.fw-spoke.fws6 { transform: rotate(225deg); }
+.fw-spoke.fws7 { transform: rotate(270deg); }
+.fw-spoke.fws8 { transform: rotate(315deg); }
+
+/* Hub */
+.fw-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 30%, #bbb, #555);
+  border-radius: 50%;
+  border: 1.5px solid #3a3a3a;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+.fw-hub-cap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 40% 30%, #ddd, #888);
+  border-radius: 50%;
+  border: 0.5px solid #555;
+}
+
+/* === GONDOLA CARS === */
+.fw-car {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+/* Position each car by rotating from center, then translating outward to the rim */
+.fw-car.fc1 { transform: rotate(0deg) translateY(-30px); }
+.fw-car.fc2 { transform: rotate(60deg) translateY(-30px); }
+.fw-car.fc3 { transform: rotate(120deg) translateY(-30px); }
+.fw-car.fc4 { transform: rotate(180deg) translateY(-30px); }
+.fw-car.fc5 { transform: rotate(240deg) translateY(-30px); }
+.fw-car.fc6 { transform: rotate(300deg) translateY(-30px); }
+
+.fw-car-cabin {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 10px;
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 1px 1px 4px 4px;
+  border: 1px solid rgba(0,0,0,0.25);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  animation: fw-car-counter 14s linear infinite;
+  position: relative;
+}
+
+/* Counter-rotate cabins to stay upright */
+@keyframes fw-car-counter {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) rotate(-360deg); }
+}
+
+/* Hanger arm */
+.fw-car-cabin::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 4px;
+  background: #666;
+}
+
+/* Window strip */
+.fw-car-cabin::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 1.5px;
+  right: 1.5px;
+  height: 3px;
+  background: rgba(200, 230, 255, 0.6);
+  border-radius: 1px;
+  border: 0.5px solid rgba(0,0,0,0.1);
+}
+
+/* Passenger head peeking */
+.fw-passenger {
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 3px;
+  background: #f5c89a;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Gondola colors */
+.fc1 .fw-car-cabin { background: linear-gradient(180deg, #dc2626, #991b1b); }
+.fc2 .fw-car-cabin { background: linear-gradient(180deg, #2563eb, #1d4ed8); }
+.fc3 .fw-car-cabin { background: linear-gradient(180deg, #16a34a, #15803d); }
+.fc4 .fw-car-cabin { background: linear-gradient(180deg, #d97706, #b45309); }
+.fc5 .fw-car-cabin { background: linear-gradient(180deg, #9333ea, #7e22ce); }
+.fc6 .fw-car-cabin { background: linear-gradient(180deg, #0d9488, #0f766e); }
+
+.fc2 .fw-passenger { background: #8d5524; }
+.fc4 .fw-passenger { background: #a0724a; }
+.fc5 .fw-passenger { background: #ffe0bd; }
+
+/* === RIM LIGHTS === */
+.fw-light {
+  position: absolute;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+}
+
+/* Place lights around circumference using transform from center */
+.fw-light.fwl1  { transform: rotate(0deg) translateY(-31px); }
+.fw-light.fwl2  { transform: rotate(30deg) translateY(-31px); }
+.fw-light.fwl3  { transform: rotate(60deg) translateY(-31px); }
+.fw-light.fwl4  { transform: rotate(90deg) translateY(-31px); }
+.fw-light.fwl5  { transform: rotate(120deg) translateY(-31px); }
+.fw-light.fwl6  { transform: rotate(150deg) translateY(-31px); }
+.fw-light.fwl7  { transform: rotate(180deg) translateY(-31px); }
+.fw-light.fwl8  { transform: rotate(210deg) translateY(-31px); }
+.fw-light.fwl9  { transform: rotate(240deg) translateY(-31px); }
+.fw-light.fwl10 { transform: rotate(270deg) translateY(-31px); }
+.fw-light.fwl11 { transform: rotate(300deg) translateY(-31px); }
+.fw-light.fwl12 { transform: rotate(330deg) translateY(-31px); }
+
+.fw-light.fwl1  { animation: fw-chase 1.2s ease-in-out 0s infinite; }
+.fw-light.fwl2  { animation: fw-chase 1.2s ease-in-out 0.1s infinite; }
+.fw-light.fwl3  { animation: fw-chase 1.2s ease-in-out 0.2s infinite; }
+.fw-light.fwl4  { animation: fw-chase 1.2s ease-in-out 0.3s infinite; }
+.fw-light.fwl5  { animation: fw-chase 1.2s ease-in-out 0.4s infinite; }
+.fw-light.fwl6  { animation: fw-chase 1.2s ease-in-out 0.5s infinite; }
+.fw-light.fwl7  { animation: fw-chase 1.2s ease-in-out 0.6s infinite; }
+.fw-light.fwl8  { animation: fw-chase 1.2s ease-in-out 0.7s infinite; }
+.fw-light.fwl9  { animation: fw-chase 1.2s ease-in-out 0.8s infinite; }
+.fw-light.fwl10 { animation: fw-chase 1.2s ease-in-out 0.9s infinite; }
+.fw-light.fwl11 { animation: fw-chase 1.2s ease-in-out 1.0s infinite; }
+.fw-light.fwl12 { animation: fw-chase 1.2s ease-in-out 1.1s infinite; }
+
+@keyframes fw-chase {
+  0%, 100% {
+    background: #fff7aa;
+    box-shadow: 0 0 2px #ffdd00, 0 0 5px rgba(255, 220, 0, 0.6);
+  }
+  33% {
+    background: #ff66aa;
+    box-shadow: 0 0 2px #ff3388, 0 0 5px rgba(255, 50, 130, 0.6);
+  }
+  66% {
+    background: #66ccff;
+    box-shadow: 0 0 2px #33aaff, 0 0 5px rgba(50, 170, 255, 0.6);
+  }
+}
+
+/* === A-FRAME SUPPORT === */
+.fw-a-frame {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 52px;
+  z-index: 1;
+}
+
+.fw-leg {
+  position: absolute;
+  bottom: 0;
+  width: 3.5px;
+  height: 48px;
+  background: linear-gradient(180deg, #6b6b6b 0%, #3d3d3d 50%, #4a4a4a 100%);
+  border-radius: 2px;
+  box-shadow: 1px 0 1px rgba(0,0,0,0.3);
+}
+
+.fw-leg-l {
+  left: 5px;
+  transform-origin: bottom center;
+  transform: rotate(10deg);
+}
+
+.fw-leg-r {
+  right: 5px;
+  transform-origin: bottom center;
+  transform: rotate(-10deg);
+}
+
+/* Rivets on legs */
+.fw-leg::before,
+.fw-leg::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 2px;
+  background: #888;
+  border-radius: 50%;
+  box-shadow: inset 0 0 1px rgba(0,0,0,0.5);
+}
+
+.fw-leg::before { top: 10px; }
+.fw-leg::after { top: 28px; }
+
+/* Crossbars */
+.fw-crossbar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: linear-gradient(90deg, #555, #777, #555);
+  border-radius: 1px;
+}
+
+.fw-crossbar.cb1 { bottom: 14px; }
+.fw-crossbar.cb2 { bottom: 28px; }
+
+/* Axle plate (where legs meet the hub) */
+.fw-axle-plate {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 5px;
+  background: linear-gradient(180deg, #777, #444);
+  border-radius: 2px;
+  border: 1px solid #333;
+}
+
+/* === PLATFORM/BASE === */
+.fw-platform {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 76px;
+  height: 4px;
+  background: linear-gradient(180deg, #555 0%, #2a2a2a 100%);
+  border-radius: 1px;
+  z-index: 3;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+.fw-fence {
+  position: absolute;
+  top: -3px;
+  left: 4px;
+  right: 4px;
+  height: 3px;
+  border-top: 1px solid #888;
+  border-left: 1px solid #888;
+  border-right: 1px solid #888;
+  border-radius: 1px 1px 0 0;
+  opacity: 0.6;
+}
+
+/* Fence posts */
+.fw-fence::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #888 0px, #888 1px,
+    transparent 1px, transparent 8px
+  );
+  opacity: 0.5;
+}
+
+/* === CROWD === */
+.fw-crowd {
+  position: absolute;
+  bottom: 2px;
+  left: 4px;
+  right: 4px;
+  height: 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  z-index: 4;
+}
+
+.fw-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fwp-h {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  box-shadow: 0 0 0.5px rgba(0,0,0,0.3);
+}
+
+.fwp-b {
+  width: 5px;
+  height: 6px;
+  border-radius: 1.5px 1.5px 0 0;
+  margin-top: 0.5px;
+}
+
+.fwp-l {
+  display: flex;
+  gap: 1px;
+  margin-top: 0.5px;
+}
+
+.fwp-l::before,
+.fwp-l::after {
+  content: '';
+  width: 2px;
+  height: 4px;
+  border-radius: 0 0 1px 1px;
+  background: #2c3e50;
+}
+
+/* Person variations */
+.fwp1 .fwp-h { background: #ffe0bd; }
+.fwp1 .fwp-b { background: #6366f1; }
+.fwp1 { animation: fw-wave 2.5s ease-in-out infinite; }
+
+.fwp2 .fwp-h { background: #a0724a; }
+.fwp2 .fwp-b { background: #f43f5e; }
+.fwp2 { animation: fw-look 3s ease-in-out 0.5s infinite; }
+
+.fwp3 .fwp-h { background: #f5c89a; }
+.fwp3 .fwp-b { background: #22c55e; }
+.fwp3 { animation: fw-look 3s ease-in-out 1s infinite; }
+
+.fwp4 .fwp-h { background: #8d5524; }
+.fwp4 .fwp-b { background: #eab308; }
+.fwp4 { animation: fw-wave 2.5s ease-in-out 1.5s infinite; }
+
+@keyframes fw-wave {
+  0%, 70%, 100% { transform: translateY(0) rotate(0deg); }
+  15% { transform: translateY(-2px) rotate(-3deg); }
+  30% { transform: translateY(-1px) rotate(2deg); }
+}
+
+@keyframes fw-look {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+
 /* Footer */
 .builder-footer {
   display: flex;
@@ -333,6 +1821,23 @@
 
 .footer-tip {
   font-style: italic;
+}
+
+/* Touch drag ghost */
+.touch-drag-ghost {
+  position: fixed;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(102, 126, 234, 0.2);
+  border: 2px solid #667eea;
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: 9999;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
 
 /* Responsive */

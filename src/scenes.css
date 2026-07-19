@@ -1,0 +1,421 @@
+/* ============================================
+   Scene Element Animations
+   ============================================ */
+
+/* === POOL === */
+.p-water-ripple1 { animation: p-ripple 3s ease-in-out infinite; }
+.p-water-ripple2 { animation: p-ripple 3s ease-in-out 1s infinite; }
+.p-water-ripple3 { animation: p-ripple 3s ease-in-out 2s infinite; }
+@keyframes p-ripple { 0%,100%{transform:scale(1);opacity:0.6}50%{transform:scale(1.3);opacity:0.2} }
+.p-swimmer1 { animation: p-swim 2.5s ease-in-out infinite; }
+.p-swimmer2 { animation: p-swim 2.5s ease-in-out 0.8s infinite; }
+.p-swimmer3 { animation: p-swim 2.5s ease-in-out 1.6s infinite; }
+@keyframes p-swim { 0%,100%{transform:translateX(0)}50%{transform:translateX(2px)} }
+
+/* === SLIDE === */
+.s-wave { animation: s-wave-move 2s ease-in-out infinite; }
+@keyframes s-wave-move { 0%,100%{transform:translateY(0)}50%{transform:translateY(1px)} }
+.s-water-flow { animation: s-flow 2.5s linear infinite; }
+@keyframes s-flow { 0%{stroke-dashoffset:0}100%{stroke-dashoffset:-12} }
+.s-splash1 { animation: s-splash 1s ease-out infinite; }
+.s-splash2 { animation: s-splash 1s ease-out 0.3s infinite; }
+.s-splash3 { animation: s-splash 1s ease-out 0.6s infinite; }
+@keyframes s-splash { 0%{transform:scale(1);opacity:0.8}100%{transform:scale(1.5);opacity:0} }
+
+/* Kids sliding along the path — 6s total cycle, kid1 goes 0-3s, kid2 goes 3-6s */
+.s-kid-1 {
+  offset-path: path('M40,20 C48,18 56,22 54,28 C52,34 42,36 38,38 C34,40 40,46 50,46 C56,46 62,50 60,57');
+  offset-rotate: 0deg;
+  animation: s-slide-down 6s ease-in-out infinite;
+}
+
+.s-kid-2 {
+  offset-path: path('M40,20 C48,18 56,22 54,28 C52,34 42,36 38,38 C34,40 40,46 50,46 C56,46 62,50 60,57');
+  offset-rotate: 0deg;
+  animation: s-slide-down 6s ease-in-out 3s infinite;
+}
+
+@keyframes s-slide-down {
+  0% { offset-distance: 0%; opacity: 1; }
+  45% { offset-distance: 100%; opacity: 1; }
+  50% { offset-distance: 100%; opacity: 0; }
+  100% { offset-distance: 0%; opacity: 0; }
+}
+
+/* Waiting kid at top — enters from stairs, then moves into slide entrance */
+.s-wait-kid-1 {
+  animation: s-wait-1 6s ease-in-out infinite;
+}
+
+.s-wait-kid-2 {
+  animation: s-wait-2 6s ease-in-out infinite;
+}
+
+/* Red kid waits during 2nd half: enters from stairs at 52%, walks to slide entrance at 100% (=0%) */
+@keyframes s-wait-1 {
+  0%, 51% { opacity: 0; transform: translate(-6px, 4px); }
+  56% { opacity: 1; transform: translate(-3px, 2px); }
+  62% { opacity: 1; transform: translate(0, 0); }
+  93% { opacity: 1; transform: translate(0, 0); }
+  98% { opacity: 1; transform: translate(5px, 4px); }
+  99.9% { opacity: 1; transform: translate(8px, 6px); }
+  100% { opacity: 0; transform: translate(8px, 6px); }
+}
+
+/* Green kid waits during 1st half: enters from stairs at 2%, walks to slide entrance at 50% */
+@keyframes s-wait-2 {
+  0% { opacity: 0; transform: translate(-6px, 4px); }
+  6% { opacity: 1; transform: translate(-3px, 2px); }
+  12% { opacity: 1; transform: translate(0, 0); }
+  43% { opacity: 1; transform: translate(0, 0); }
+  48% { opacity: 1; transform: translate(5px, 4px); }
+  49.9% { opacity: 1; transform: translate(8px, 6px); }
+  50% { opacity: 0; transform: translate(8px, 6px); }
+  51%, 100% { opacity: 0; transform: translate(-6px, 4px); }
+}
+
+/* === LAZY RIVER === */
+.lzr-water-flow { animation: lzr-flow 4s linear infinite; }
+@keyframes lzr-flow { 0%{transform:translateX(0)}100%{transform:translateX(3px)} }
+.lzr-ripple { animation: lzr-rip 3s ease-in-out infinite; }
+@keyframes lzr-rip { 0%,100%{opacity:0.4;transform:scale(1)}50%{opacity:0.7;transform:scale(1.1)} }
+.lzr-tube1 { animation: lzr-float 5s ease-in-out infinite; }
+.lzr-tube2 { animation: lzr-float 5s ease-in-out 1.5s infinite; }
+.lzr-tube3 { animation: lzr-float 5s ease-in-out 3s infinite; }
+@keyframes lzr-float { 0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(2px,-1px) rotate(3deg)} }
+.lzr-palm-sway { animation: lzr-palm 3.5s ease-in-out infinite; transform-origin: bottom center; }
+@keyframes lzr-palm { 0%,100%{transform:rotate(0deg)}50%{transform:rotate(3deg)} }
+
+/* === FOUNTAIN === */
+.f-ripple1 { animation: f-rip 2.5s ease-in-out infinite; }
+.f-ripple2 { animation: f-rip 2.5s ease-in-out 0.8s infinite; }
+@keyframes f-rip { 0%,100%{transform:scale(1);opacity:0.5}50%{transform:scale(1.2);opacity:0.2} }
+.f-water-spray { animation: f-spray 1.5s ease-out infinite; }
+@keyframes f-spray { 0%{transform:translateY(0) scaleY(1);opacity:1}100%{transform:translateY(-3px) scaleY(1.2);opacity:0.4} }
+.f-cascade-left { animation: f-cascade 2s ease-in-out infinite; }
+.f-cascade-right { animation: f-cascade 2s ease-in-out 1s infinite; }
+@keyframes f-cascade { 0%,100%{transform:translateY(0);opacity:0.7}50%{transform:translateY(1px);opacity:1} }
+.f-splash1 { animation: f-spl 0.8s ease-out infinite; }
+.f-splash2 { animation: f-spl 0.8s ease-out 0.3s infinite; }
+.f-splash3 { animation: f-spl 0.8s ease-out 0.6s infinite; }
+@keyframes f-spl { 0%{transform:scale(1);opacity:0.8}100%{transform:scale(1.4);opacity:0} }
+.f-person-arm { animation: f-arm 2s ease-in-out infinite; transform-origin: top center; }
+@keyframes f-arm { 0%,100%{transform:rotate(0deg)}50%{transform:rotate(-10deg)} }
+.f-bird { animation: f-bird-fly 4s ease-in-out infinite; }
+@keyframes f-bird-fly { 0%,100%{transform:translate(0,0)}25%{transform:translate(3px,-2px)}50%{transform:translate(6px,0)}75%{transform:translate(3px,2px)} }
+
+/* === WAVE POOL === */
+.wp-wave1 { animation: wp-wave 2.5s ease-in-out infinite; }
+.wp-wave2 { animation: wp-wave 2.5s ease-in-out 0.8s infinite; }
+.wp-wave3 { animation: wp-wave 2.5s ease-in-out 1.6s infinite; }
+@keyframes wp-wave { 0%,100%{transform:translateX(0) scaleY(1)}50%{transform:translateX(2px) scaleY(1.1)} }
+.wp-machine-piston { animation: wp-piston 1s ease-in-out infinite; }
+@keyframes wp-piston { 0%,100%{transform:translateY(0)}50%{transform:translateY(2px)} }
+.wp-rider1 { animation: wp-ride 2s ease-in-out infinite; }
+.wp-rider2 { animation: wp-ride 2s ease-in-out 0.7s infinite; }
+@keyframes wp-ride { 0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-2px) rotate(3deg)} }
+.wp-splash1 { animation: wp-spl 1.2s ease-out infinite; }
+.wp-splash2 { animation: wp-spl 1.2s ease-out 0.6s infinite; }
+@keyframes wp-spl { 0%{transform:scale(1);opacity:0.7}100%{transform:scale(1.3);opacity:0} }
+
+/* === SPLASH PAD === */
+.sp-jet1 { animation: sp-jet 1s ease-out infinite; }
+.sp-jet2 { animation: sp-jet 1s ease-out 0.3s infinite; }
+.sp-jet3 { animation: sp-jet 1s ease-out 0.6s infinite; }
+@keyframes sp-jet { 0%,100%{transform:scaleY(0.8);opacity:0.6}50%{transform:scaleY(1.2);opacity:1} }
+.sp-splash1 { animation: sp-spl 0.8s ease-out infinite; }
+.sp-splash2 { animation: sp-spl 0.8s ease-out 0.4s infinite; }
+@keyframes sp-spl { 0%{transform:scale(1);opacity:0.8}100%{transform:scale(1.5);opacity:0} }
+.sp-bucket { animation: sp-bucket-tip 4s ease-in-out infinite; transform-origin: top center; }
+@keyframes sp-bucket-tip { 0%,80%,100%{transform:rotate(0deg)}85%,90%{transform:rotate(-30deg)} }
+.sp-water-arc { animation: sp-arc 1.2s ease-in-out infinite; }
+@keyframes sp-arc { 0%,100%{opacity:0.5;transform:scaleX(1)}50%{opacity:1;transform:scaleX(1.1)} }
+.sp-kid1 { animation: sp-kid-bounce 1.2s ease-in-out infinite; }
+.sp-kid2 { animation: sp-kid-bounce 1.2s ease-in-out 0.4s infinite; }
+.sp-kid3 { animation: sp-kid-bounce 1.2s ease-in-out 0.8s infinite; }
+@keyframes sp-kid-bounce { 0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)} }
+
+/* === DIVING BOARD === */
+.db-wave { animation: db-wave-move 3s ease-in-out infinite; }
+@keyframes db-wave-move { 0%,100%{transform:translateY(0)}50%{transform:translateY(1px)} }
+.db-water-ripple { animation: db-rip 2s ease-in-out infinite; }
+@keyframes db-rip { 0%,100%{transform:scale(1);opacity:0.5}50%{transform:scale(1.3);opacity:0.2} }
+.db-diver { animation: db-dive 3s ease-in-out infinite; }
+@keyframes db-dive { 0%,60%{transform:translateY(0)}70%{transform:translateY(-3px)}85%{transform:translateY(3px)}100%{transform:translateY(0)} }
+.db-splash1 { animation: db-spl 1s ease-out infinite; }
+.db-splash2 { animation: db-spl 1s ease-out 0.3s infinite; }
+.db-splash3 { animation: db-spl 1s ease-out 0.6s infinite; }
+@keyframes db-spl { 0%{transform:scale(1);opacity:0.8}100%{transform:scale(1.5);opacity:0} }
+
+/* === CABANA === */
+.c-smoke { animation: c-smoke-rise 3s ease-out infinite; }
+@keyframes c-smoke-rise { 0%{transform:translateY(0) scale(1);opacity:0.4}100%{transform:translateY(-5px) scale(1.5);opacity:0} }
+.c-curtain-left { animation: c-curt-l 4s ease-in-out infinite; transform-origin: top left; }
+.c-curtain-right { animation: c-curt-r 4s ease-in-out infinite; transform-origin: top right; }
+@keyframes c-curt-l { 0%,100%{transform:skewX(0deg)}50%{transform:skewX(2deg)} }
+@keyframes c-curt-r { 0%,100%{transform:skewX(0deg)}50%{transform:skewX(-2deg)} }
+.c-palm-leaf1 { animation: c-leaf 3s ease-in-out infinite; transform-origin: bottom center; }
+.c-palm-leaf2 { animation: c-leaf 3s ease-in-out 1s infinite; transform-origin: bottom center; }
+.c-palm-leaf3 { animation: c-leaf 3s ease-in-out 2s infinite; transform-origin: bottom center; }
+@keyframes c-leaf { 0%,100%{transform:rotate(0deg)}50%{transform:rotate(3deg)} }
+.c-person-arm { animation: c-arm-wave 2s ease-in-out infinite; transform-origin: top center; }
+@keyframes c-arm-wave { 0%,100%{transform:rotate(0deg)}50%{transform:rotate(-8deg)} }
+
+/* === SNACK BAR === */
+.sb-menu-blink { animation: sb-blink 3s ease-in-out infinite; }
+@keyframes sb-blink { 0%,90%,100%{opacity:1}93%{opacity:0.3}96%{opacity:1}98%{opacity:0.5} }
+.sb-icecream-glow { animation: sb-glow 2s ease-in-out infinite; }
+@keyframes sb-glow { 0%,100%{filter:brightness(1)}50%{filter:brightness(1.2)} }
+.sb-awning-stripe { animation: sb-awning 5s ease-in-out infinite; }
+@keyframes sb-awning { 0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.01)} }
+.sb-server-arm { animation: sb-serve 2s ease-in-out infinite; transform-origin: top center; }
+@keyframes sb-serve { 0%,100%{transform:rotate(0deg)}50%{transform:rotate(-5deg)} }
+.sb-steam1 { animation: sb-steam 2.5s ease-out infinite; }
+.sb-steam2 { animation: sb-steam 2.5s ease-out 1s infinite; }
+@keyframes sb-steam { 0%{transform:translateY(0) scale(1);opacity:0.4}100%{transform:translateY(-4px) scale(1.5);opacity:0} }
+.sb-customer-bounce { animation: sb-cust 1.5s ease-in-out infinite; }
+@keyframes sb-cust { 0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)} }
+
+/* === PALM TREE === */
+.t-shadow-pulse { animation: t-shadow 4s ease-in-out infinite; }
+@keyframes t-shadow { 0%,100%{opacity:0.3;transform:scaleX(1)}50%{opacity:0.2;transform:scaleX(1.05)} }
+.t-coconut-drop { animation: t-coco 5s ease-in-out infinite; }
+@keyframes t-coco { 0%,90%,100%{transform:translateY(0)}95%{transform:translateY(1px)} }
+.t-leaves-sway { animation: t-sway 3.5s ease-in-out infinite; transform-origin: bottom center; }
+@keyframes t-sway { 0%,100%{transform:rotate(0deg)}25%{transform:rotate(3deg)}75%{transform:rotate(-2deg)} }
+.t-character-wave { animation: t-wave 2s ease-in-out infinite; }
+@keyframes t-wave { 0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)} }
+
+/* === BEDROOM === */
+.br-stars { animation: br-twinkle 3s ease-in-out infinite; }
+@keyframes br-twinkle { 0%,100%{opacity:0.3}50%{opacity:1} }
+.br-curtain-left { animation: br-curt 5s ease-in-out infinite; transform-origin: top left; }
+.br-curtain-right { animation: br-curt-r 5s ease-in-out infinite; transform-origin: top right; }
+@keyframes br-curt { 0%,100%{transform:skewX(0deg)}50%{transform:skewX(1deg)} }
+@keyframes br-curt-r { 0%,100%{transform:skewX(0deg)}50%{transform:skewX(-1deg)} }
+.br-blanket { animation: br-breathe 4s ease-in-out infinite; }
+@keyframes br-breathe { 0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.02)} }
+.br-lamp-glow { animation: br-glow 3s ease-in-out infinite; }
+@keyframes br-glow { 0%,100%{opacity:0.6}50%{opacity:1} }
+.br-zzz1 { animation: br-zzz 3s ease-in-out infinite; }
+.br-zzz2 { animation: br-zzz 3s ease-in-out 1s infinite; }
+.br-zzz3 { animation: br-zzz 3s ease-in-out 2s infinite; }
+@keyframes br-zzz { 0%{transform:translate(0,0) scale(0.8);opacity:0}50%{transform:translate(2px,-3px) scale(1);opacity:1}100%{transform:translate(4px,-6px) scale(0.8);opacity:0} }
+
+/* === BATHROOM === */
+.b-water-drip { animation: b-drip 2s ease-in infinite; }
+@keyframes b-drip { 0%{transform:translateY(0);opacity:1}80%{transform:translateY(4px);opacity:1}100%{transform:translateY(4px);opacity:0} }
+.b-person-soak { animation: b-soak 3s ease-in-out infinite; }
+@keyframes b-soak { 0%,100%{transform:translateY(0)}50%{transform:translateY(-0.5px)} }
+.b-steam1 { animation: b-steam 2.5s ease-out infinite; }
+.b-steam2 { animation: b-steam 2.5s ease-out 0.8s infinite; }
+.b-steam3 { animation: b-steam 2.5s ease-out 1.6s infinite; }
+@keyframes b-steam { 0%{transform:translateY(0) scale(1);opacity:0.3}100%{transform:translateY(-5px) scale(1.8);opacity:0} }
+.b-mirror-shine { animation: b-shine 4s ease-in-out infinite; }
+@keyframes b-shine { 0%,100%{opacity:0.2}50%{opacity:0.5} }
+.b-towel-sway { animation: b-towel 4s ease-in-out infinite; transform-origin: top center; }
+@keyframes b-towel { 0%,100%{transform:rotate(0deg)}50%{transform:rotate(2deg)} }
+
+/* === KITCHEN === */
+.k-fridge-hum { animation: k-hum 2s ease-in-out infinite; }
+@keyframes k-hum { 0%,100%{transform:translateX(0)}50%{transform:translateX(0.2px)} }
+.k-flame1 { animation: k-flame 0.4s ease-in-out infinite alternate; }
+.k-flame2 { animation: k-flame 0.4s ease-in-out 0.2s infinite alternate; }
+@keyframes k-flame { 0%{transform:scaleY(1) scaleX(1)}100%{transform:scaleY(1.2) scaleX(0.9)} }
+.k-steam1 { animation: k-steam 2s ease-out infinite; }
+.k-steam2 { animation: k-steam 2s ease-out 0.7s infinite; }
+.k-steam3 { animation: k-steam 2s ease-out 1.4s infinite; }
+@keyframes k-steam { 0%{transform:translateY(0) scale(1);opacity:0.4}100%{transform:translateY(-4px) scale(1.5);opacity:0} }
+.k-chef-arm { animation: k-stir 1s ease-in-out infinite; transform-origin: top center; }
+@keyframes k-stir { 0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)} }
+
+/* === LIVING ROOM === */
+.lv-curtain-left { animation: lv-curt 5s ease-in-out infinite; transform-origin: top left; }
+.lv-curtain-right { animation: lv-curt-r 5s ease-in-out infinite; transform-origin: top right; }
+@keyframes lv-curt { 0%,100%{transform:skewX(0deg)}50%{transform:skewX(1.5deg)} }
+@keyframes lv-curt-r { 0%,100%{transform:skewX(0deg)}50%{transform:skewX(-1.5deg)} }
+.lv-tv-glow { animation: lv-tv 3s ease-in-out infinite; }
+@keyframes lv-tv { 0%,100%{opacity:0.8}50%{opacity:1} }
+.lv-lamp-light { animation: lv-lamp 4s ease-in-out infinite; }
+@keyframes lv-lamp { 0%,100%{opacity:0.7}50%{opacity:1} }
+.lv-person-sit { animation: lv-sit 3s ease-in-out infinite; }
+@keyframes lv-sit { 0%,100%{transform:translateY(0)}50%{transform:translateY(-0.5px)} }
+.lv-cat { animation: lv-cat-move 4s ease-in-out infinite; }
+@keyframes lv-cat-move { 0%,100%{transform:translate(0,0)}30%{transform:translate(1px,0)}60%{transform:translate(1px,-1px)}90%{transform:translate(0,-0.5px)} }
+
+/* === GARAGE === */
+.gr-oil-pulse { animation: gr-oil 3s ease-in-out infinite; }
+@keyframes gr-oil { 0%,100%{opacity:0.4}50%{opacity:0.6} }
+.gr-car-shine { animation: gr-shine 4s ease-in-out infinite; }
+@keyframes gr-shine { 0%,100%{opacity:0.2}50%{opacity:0.5} }
+.gr-door-move { animation: gr-door 8s ease-in-out infinite; }
+@keyframes gr-door { 0%,70%,100%{transform:translateY(0)}35%,55%{transform:translateY(-3px)} }
+.gr-mechanic-arm { animation: gr-mech 1.5s ease-in-out infinite; transform-origin: top center; }
+@keyframes gr-mech { 0%,100%{transform:rotate(0deg)}50%{transform:rotate(-10deg)} }
+
+/* === GARDEN === */
+.g-sunflower1 { animation: g-flower 3s ease-in-out infinite; transform-origin: bottom center; }
+.g-sunflower2 { animation: g-flower 3s ease-in-out 1.5s infinite; transform-origin: bottom center; }
+@keyframes g-flower { 0%,100%{transform:rotate(0deg)}50%{transform:rotate(3deg)} }
+.g-watering-can { animation: g-water 4s ease-in-out infinite; transform-origin: right center; }
+@keyframes g-water { 0%,60%,100%{transform:rotate(0deg)}30%,50%{transform:rotate(-15deg)} }
+.g-water-drops { animation: g-drops 1s ease-in infinite; }
+@keyframes g-drops { 0%{transform:translateY(0);opacity:0.8}100%{transform:translateY(3px);opacity:0} }
+.g-gardener { animation: g-person 2s ease-in-out infinite; }
+@keyframes g-person { 0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)} }
+.g-butterfly1 { animation: g-fly 4s ease-in-out infinite; }
+.g-butterfly2 { animation: g-fly 4s ease-in-out 2s infinite; }
+@keyframes g-fly { 0%{transform:translate(0,0)}25%{transform:translate(4px,-3px)}50%{transform:translate(8px,-1px)}75%{transform:translate(4px,2px)}100%{transform:translate(0,0)} }
+
+/* === FRONT DOOR === */
+.d-light-flicker { animation: d-flicker 5s ease-in-out infinite; }
+@keyframes d-flicker { 0%,92%,96%,100%{opacity:1}94%{opacity:0.3} }
+.d-door-swing { animation: d-swing 8s ease-in-out infinite; transform-origin: left center; }
+@keyframes d-swing { 0%,70%,100%{transform:perspective(50px) rotateY(0deg)}30%,50%{transform:perspective(50px) rotateY(-5deg)} }
+.d-bell-ring { animation: d-bell 0.5s ease-in-out infinite; transform-origin: top center; }
+@keyframes d-bell { 0%,100%{transform:rotate(0deg)}25%{transform:rotate(5deg)}75%{transform:rotate(-5deg)} }
+.d-mat-pulse { animation: d-mat 3s ease-in-out infinite; }
+@keyframes d-mat { 0%,100%{opacity:0.8}50%{opacity:1} }
+.d-plant-sway-l { animation: d-plant 3.5s ease-in-out infinite; transform-origin: bottom center; }
+.d-plant-sway-r { animation: d-plant 3.5s ease-in-out 1.5s infinite; transform-origin: bottom center; }
+@keyframes d-plant { 0%,100%{transform:rotate(0deg)}50%{transform:rotate(2deg)} }
+.d-person-wave { animation: d-wave 2s ease-in-out infinite; }
+@keyframes d-wave { 0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)} }
+
+/* === WINDOW === */
+.w-curtain-left { animation: w-curt-l 4s ease-in-out infinite; transform-origin: top left; }
+.w-curtain-right { animation: w-curt-r 4s ease-in-out infinite; transform-origin: top right; }
+@keyframes w-curt-l { 0%,100%{transform:skewX(0deg)}50%{transform:skewX(2deg)} }
+@keyframes w-curt-r { 0%,100%{transform:skewX(0deg)}50%{transform:skewX(-2deg)} }
+.w-cat { animation: w-cat-sit 3s ease-in-out infinite; }
+@keyframes w-cat-sit { 0%,100%{transform:translateY(0)}50%{transform:translateY(-0.5px)} }
+.w-cat-tail { animation: w-tail 2s ease-in-out infinite; transform-origin: bottom left; }
+@keyframes w-tail { 0%,100%{transform:rotate(0deg)}50%{transform:rotate(8deg)} }
+.w-flower1 { animation: w-flower 3s ease-in-out infinite; transform-origin: bottom center; }
+.w-flower2 { animation: w-flower 3s ease-in-out 1s infinite; transform-origin: bottom center; }
+.w-flower3 { animation: w-flower 3s ease-in-out 2s infinite; transform-origin: bottom center; }
+@keyframes w-flower { 0%,100%{transform:rotate(0deg)}50%{transform:rotate(3deg)} }
+.w-butterfly { animation: w-fly 5s ease-in-out infinite; }
+@keyframes w-fly { 0%{transform:translate(0,0)}25%{transform:translate(3px,-2px)}50%{transform:translate(6px,0)}75%{transform:translate(3px,2px)}100%{transform:translate(0,0)} }
+.w-person { animation: w-person-move 3s ease-in-out infinite; }
+@keyframes w-person-move { 0%,100%{transform:translateX(0)}50%{transform:translateX(1px)} }
+
+/* === ROOF === */
+.r-leaf1 { animation: r-leaf 4s ease-in-out infinite; }
+.r-leaf2 { animation: r-leaf 4s ease-in-out 1.3s infinite; }
+.r-leaf3 { animation: r-leaf 4s ease-in-out 2.6s infinite; }
+@keyframes r-leaf { 0%{transform:translate(0,0) rotate(0deg);opacity:1}100%{transform:translate(3px,4px) rotate(90deg);opacity:0} }
+.r-smoke1 { animation: r-smoke 3s ease-out infinite; }
+.r-smoke2 { animation: r-smoke 3s ease-out 1.5s infinite; }
+@keyframes r-smoke { 0%{transform:translateY(0) scale(1);opacity:0.3}100%{transform:translateY(-6px) scale(2);opacity:0} }
+.r-weathervane { animation: r-vane 4s ease-in-out infinite; transform-origin: bottom center; }
+@keyframes r-vane { 0%,100%{transform:rotate(0deg)}30%{transform:rotate(15deg)}70%{transform:rotate(-10deg)} }
+.r-bird { animation: r-bird-hop 2s ease-in-out infinite; }
+@keyframes r-bird-hop { 0%,100%{transform:translate(0,0)}30%{transform:translate(2px,-2px)}60%{transform:translate(4px,0)} }
+.r-person-wave { animation: r-wave 2s ease-in-out infinite; }
+@keyframes r-wave { 0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)} }
+
+/* === CHIMNEY === */
+.ch-smoke1 { animation: ch-smoke 3s ease-out infinite; }
+.ch-smoke2 { animation: ch-smoke 3s ease-out 1s infinite; }
+.ch-smoke3 { animation: ch-smoke 3s ease-out 2s infinite; }
+@keyframes ch-smoke { 0%{transform:translateY(0) scale(1);opacity:0.35}100%{transform:translateY(-7px) scale(2);opacity:0} }
+.ch-bird { animation: ch-bird-bob 2s ease-in-out infinite; }
+@keyframes ch-bird-bob { 0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)} }
+.ch-antenna-signal { animation: ch-signal 1.5s ease-in-out infinite; }
+@keyframes ch-signal { 0%,100%{opacity:0.3;transform:scale(1)}50%{opacity:0.8;transform:scale(1.1)} }
+.ch-person { animation: ch-person-look 3s ease-in-out infinite; }
+@keyframes ch-person-look { 0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)} }
+
+/* === ROLLER COASTER === */
+.rc-car { animation: rc-ride 3s ease-in-out infinite; }
+@keyframes rc-ride { 0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(3px,-4px) rotate(-15deg)}50%{transform:translate(6px,0) rotate(0deg)}75%{transform:translate(3px,3px) rotate(10deg)}100%{transform:translate(0,0) rotate(0deg)} }
+.rc-loop-car { animation: rc-loop 4s linear infinite; transform-origin: center; }
+@keyframes rc-loop { 0%{transform:rotate(0deg)}100%{transform:rotate(360deg)} }
+.rc-flag1 { animation: rc-flag 2s ease-in-out infinite; transform-origin: bottom left; }
+.rc-flag2 { animation: rc-flag 2s ease-in-out 1s infinite; transform-origin: bottom left; }
+@keyframes rc-flag { 0%,100%{transform:rotate(0deg)}50%{transform:rotate(5deg)} }
+.rc-wheel1 { animation: rc-wheel 0.5s linear infinite; transform-origin: center; }
+.rc-wheel2 { animation: rc-wheel 0.5s linear infinite; transform-origin: center; }
+@keyframes rc-wheel { 0%{transform:rotate(0deg)}100%{transform:rotate(360deg)} }
+.rc-passenger1 { animation: rc-scream 0.5s ease-in-out infinite; }
+.rc-passenger2 { animation: rc-scream 0.5s ease-in-out 0.15s infinite; }
+.rc-passenger3 { animation: rc-scream 0.5s ease-in-out 0.3s infinite; }
+@keyframes rc-scream { 0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)} }
+
+/* === CAROUSEL === */
+.c-lights { animation: c-light-chase 1s steps(2) infinite; }
+@keyframes c-light-chase { 0%{opacity:1}50%{opacity:0.4} }
+.c-horse1 { animation: c-horse-up 2s ease-in-out infinite; }
+.c-horse2 { animation: c-horse-up 2s ease-in-out 0.7s infinite; }
+.c-horse3 { animation: c-horse-up 2s ease-in-out 1.4s infinite; }
+@keyframes c-horse-up { 0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)} }
+.c-child1 { animation: c-child-bounce 1.5s ease-in-out infinite; }
+.c-child2 { animation: c-child-bounce 1.5s ease-in-out 0.7s infinite; }
+@keyframes c-child-bounce { 0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)} }
+
+/* === BUMPER CARS === */
+.bc-car1 { animation: bc-bump1 2s ease-in-out infinite; }
+.bc-car2 { animation: bc-bump2 2.5s ease-in-out infinite; }
+.bc-car3 { animation: bc-bump3 1.8s ease-in-out infinite; }
+@keyframes bc-bump1 { 0%,100%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(2px,-1px) rotate(3deg)}50%{transform:translate(0,1px) rotate(-2deg)}75%{transform:translate(-2px,0) rotate(1deg)} }
+@keyframes bc-bump2 { 0%,100%{transform:translate(0,0) rotate(0deg)}30%{transform:translate(-2px,1px) rotate(-4deg)}60%{transform:translate(2px,-1px) rotate(3deg)} }
+@keyframes bc-bump3 { 0%,100%{transform:translate(0,0) rotate(0deg)}40%{transform:translate(1px,2px) rotate(2deg)}70%{transform:translate(-1px,-1px) rotate(-3deg)} }
+.bc-spark1 { animation: bc-spark 0.6s ease-out infinite; }
+.bc-spark2 { animation: bc-spark 0.6s ease-out 0.2s infinite; }
+.bc-spark3 { animation: bc-spark 0.6s ease-out 0.4s infinite; }
+@keyframes bc-spark { 0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(0.3)} }
+
+/* === COTTON CANDY === */
+.cc-drum-spin { animation: cc-spin 2s linear infinite; transform-origin: center; }
+@keyframes cc-spin { 0%{transform:rotate(0deg)}100%{transform:rotate(360deg)} }
+.cc-steam { animation: cc-steam-rise 2.5s ease-out infinite; }
+@keyframes cc-steam-rise { 0%{transform:translateY(0) scale(1);opacity:0.3}100%{transform:translateY(-4px) scale(1.5);opacity:0} }
+.cc-awning-flutter { animation: cc-flutter 3s ease-in-out infinite; }
+@keyframes cc-flutter { 0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.01)} }
+.cc-candy-wobble { animation: cc-wobble 2s ease-in-out infinite; transform-origin: bottom center; }
+@keyframes cc-wobble { 0%,100%{transform:rotate(0deg)}25%{transform:rotate(2deg)}75%{transform:rotate(-2deg)} }
+.cc-customer-bounce { animation: cc-bounce 1.5s ease-in-out infinite; }
+@keyframes cc-bounce { 0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)} }
+
+/* === TICKET BOOTH === */
+.tb-rope-sway { animation: tb-rope 3s ease-in-out infinite; transform-origin: top center; }
+@keyframes tb-rope { 0%,100%{transform:rotate(0deg)}50%{transform:rotate(2deg)} }
+.tb-ticket-dispense { animation: tb-ticket 4s ease-in-out infinite; }
+@keyframes tb-ticket { 0%,80%,100%{transform:translateY(0)}85%,95%{transform:translateY(1px)} }
+.tb-sign-lights { animation: tb-lights 0.8s ease-in-out infinite alternate; }
+@keyframes tb-lights { 0%{opacity:0.6}100%{opacity:1} }
+.tb-attendant-wave { animation: tb-wave 2s ease-in-out infinite; }
+@keyframes tb-wave { 0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)} }
+
+/* === BALLOONS === */
+.bln-seller-sway { animation: bln-sway 3s ease-in-out infinite; }
+@keyframes bln-sway { 0%,100%{transform:translateX(0)}50%{transform:translateX(0.5px)} }
+.bln-cluster-bob { animation: bln-bob 2.5s ease-in-out infinite; }
+@keyframes bln-bob { 0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)} }
+.bln-string-wave { animation: bln-string 3s ease-in-out infinite; }
+@keyframes bln-string { 0%,100%{transform:rotate(0deg)}50%{transform:rotate(1deg)} }
+.bln-child-reach { animation: bln-reach 2s ease-in-out infinite; }
+@keyframes bln-reach { 0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)} }
+.bln-balloon-float1 { animation: bln-float 4s ease-in-out infinite; }
+.bln-balloon-float2 { animation: bln-float 4s ease-in-out 1.3s infinite; }
+.bln-balloon-float3 { animation: bln-float 4s ease-in-out 2.6s infinite; }
+@keyframes bln-float { 0%,100%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}50%{transform:translate(0,-2px)}75%{transform:translate(-1px,-1px)} }
+
+/* === STAGE === */
+.s-light-glow1 { animation: s-glow 1.5s ease-in-out infinite; }
+.s-light-glow2 { animation: s-glow 1.5s ease-in-out 0.5s infinite; }
+.s-light-glow3 { animation: s-glow 1.5s ease-in-out 1s infinite; }
+@keyframes s-glow { 0%,100%{opacity:0.5}50%{opacity:1} }
+.s-curtain-left { animation: s-curt-l 5s ease-in-out infinite; transform-origin: top left; }
+.s-curtain-right { animation: s-curt-r 5s ease-in-out infinite; transform-origin: top right; }
+@keyframes s-curt-l { 0%,100%{transform:skewX(0deg)}50%{transform:skewX(1.5deg)} }
+@keyframes s-curt-r { 0%,100%{transform:skewX(0deg)}50%{transform:skewX(-1.5deg)} }
+.s-speaker-pulse { animation: s-pulse 0.5s ease-in-out infinite alternate; }
+@keyframes s-pulse { 0%{transform:scale(1)}100%{transform:scale(1.03)} }
+.s-performer { animation: s-perform 1.5s ease-in-out infinite; }
+@keyframes s-perform { 0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-1px) rotate(-2deg)}75%{transform:translateY(-1px) rotate(2deg)} }
+.s-audience1 { animation: s-aud 1.2s ease-in-out infinite; }
+.s-audience2 { animation: s-aud 1.2s ease-in-out 0.4s infinite; }
+.s-audience3 { animation: s-aud 1.2s ease-in-out 0.8s infinite; }
+@keyframes s-aud { 0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)} }

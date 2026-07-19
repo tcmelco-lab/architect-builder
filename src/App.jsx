@@ -1,5 +1,69 @@
 import { useState, useRef, useCallback } from 'react'
+import HauntedHouse from './HauntedHouse'
+import ArcadeScene from './ArcadeScene'
+import FerrisWheelScene from './FerrisWheelScene'
+import PoolScene from './PoolScene'
+import SlideScene from './SlideScene'
+import LazyRiverScene from './LazyRiverScene'
+import FountainScene from './FountainScene'
+import WavePoolScene from './WavePoolScene'
+import SplashPadScene from './SplashPadScene'
+import DivingBoardScene from './DivingBoardScene'
+import CabanaScene from './CabanaScene'
+import SnackBarScene from './SnackBarScene'
+import TreeScene from './TreeScene'
+import BedroomScene from './BedroomScene'
+import BathroomScene from './BathroomScene'
+import KitchenScene from './KitchenScene'
+import LivingRoomScene from './LivingRoomScene'
+import GarageScene from './GarageScene'
+import GardenScene from './GardenScene'
+import DoorScene from './DoorScene'
+import WindowScene from './WindowScene'
+import RoofScene from './RoofScene'
+import ChimneyScene from './ChimneyScene'
+import RollerCoasterScene from './RollerCoasterScene'
+import CarouselScene from './CarouselScene'
+import BumperCarsScene from './BumperCarsScene'
+import CottonCandyScene from './CottonCandyScene'
+import TicketBoothScene from './TicketBoothScene'
+import BalloonScene from './BalloonScene'
+import StageScene from './StageScene'
 import './App.css'
+import './scenes.css'
+
+const SCENE_MAP = {
+  'pool': PoolScene,
+  'slide': SlideScene,
+  'lazy-river': LazyRiverScene,
+  'fountain': FountainScene,
+  'wave-pool': WavePoolScene,
+  'splash-pad': SplashPadScene,
+  'diving-board': DivingBoardScene,
+  'cabana': CabanaScene,
+  'snack-bar': SnackBarScene,
+  'tree': TreeScene,
+  'bedroom': BedroomScene,
+  'bathroom': BathroomScene,
+  'kitchen': KitchenScene,
+  'living-room': LivingRoomScene,
+  'garage': GarageScene,
+  'garden': GardenScene,
+  'door': DoorScene,
+  'window': WindowScene,
+  'roof': RoofScene,
+  'chimney': ChimneyScene,
+  'roller-coaster': RollerCoasterScene,
+  'carousel': CarouselScene,
+  'bumper-cars': BumperCarsScene,
+  'cotton-candy': CottonCandyScene,
+  'ticket-booth': TicketBoothScene,
+  'balloon': BalloonScene,
+  'stage': StageScene,
+  'haunted-house': HauntedHouse,
+  'arcade': ArcadeScene,
+  'ferris-wheel': FerrisWheelScene,
+}
 
 const PROJECT_TYPES = {
   waterpark: {
@@ -66,6 +130,8 @@ function App() {
   const [selectedElement, setSelectedElement] = useState(null)
   const [projectName, setProjectName] = useState('')
   const [showWelcome, setShowWelcome] = useState(true)
+  const [touchDragElement, setTouchDragElement] = useState(null)
+  const [touchDragPos, setTouchDragPos] = useState(null)
   const canvasRef = useRef(null)
 
   const handleStartProject = (type) => {
@@ -98,15 +164,22 @@ function App() {
     const x = e.clientX - rect.left - element.width / 2
     const y = e.clientY - rect.top - element.height / 2
 
+    const instanceId = Date.now() + Math.random()
     const newElement = {
       ...element,
-      instanceId: Date.now() + Math.random(),
+      instanceId,
       x: Math.max(0, Math.min(x, rect.width - element.width)),
       y: Math.max(0, Math.min(y, rect.height - element.height)),
       rotation: 0,
       scale: 1,
+      dropping: true,
     }
     setPlacedElements((prev) => [...prev, newElement])
+    setTimeout(() => {
+      setPlacedElements((prev) =>
+        prev.map((el) => el.instanceId === instanceId ? { ...el, dropping: false } : el)
+      )
+    }, 800)
   }
 
   const handleCanvasDragOver = (e) => {
@@ -146,6 +219,78 @@ function App() {
 
   const handleMouseUp = useCallback(() => {
     setDragging(null)
+  }, [])
+
+  const handleToolbarTouchStart = useCallback((e, element) => {
+    e.preventDefault()
+    const touch = e.touches[0]
+    setTouchDragElement(element)
+    setTouchDragPos({ x: touch.clientX, y: touch.clientY })
+  }, [])
+
+  const handleTouchMove = useCallback((e) => {
+    const touch = e.touches[0]
+    if (touchDragElement) {
+      setTouchDragPos({ x: touch.clientX, y: touch.clientY })
+      return
+    }
+    if (dragging) {
+      const rect = canvasRef.current.getBoundingClientRect()
+      const x = touch.clientX - rect.left - dragOffset.x
+      const y = touch.clientY - rect.top - dragOffset.y
+      setPlacedElements((prev) =>
+        prev.map((el) =>
+          el.instanceId === dragging
+            ? { ...el, x: Math.max(0, Math.min(x, rect.width - el.width)), y: Math.max(0, Math.min(y, rect.height - el.height)) }
+            : el
+        )
+      )
+    }
+  }, [touchDragElement, dragging, dragOffset])
+
+  const handleTouchEnd = useCallback((e) => {
+    if (touchDragElement) {
+      const pos = touchDragPos
+      if (pos && canvasRef.current) {
+        const rect = canvasRef.current.getBoundingClientRect()
+        if (pos.x >= rect.left && pos.x <= rect.right && pos.y >= rect.top && pos.y <= rect.bottom) {
+          const x = pos.x - rect.left - touchDragElement.width / 2
+          const y = pos.y - rect.top - touchDragElement.height / 2
+          const instanceId = Date.now() + Math.random()
+          const newElement = {
+            ...touchDragElement,
+            instanceId,
+            x: Math.max(0, Math.min(x, rect.width - touchDragElement.width)),
+            y: Math.max(0, Math.min(y, rect.height - touchDragElement.height)),
+            rotation: 0,
+            scale: 1,
+            dropping: true,
+          }
+          setPlacedElements((prev) => [...prev, newElement])
+          setTimeout(() => {
+            setPlacedElements((prev) =>
+              prev.map((el) => el.instanceId === instanceId ? { ...el, dropping: false } : el)
+            )
+          }, 800)
+        }
+      }
+      setTouchDragElement(null)
+      setTouchDragPos(null)
+      return
+    }
+    setDragging(null)
+  }, [touchDragElement, touchDragPos])
+
+  const handleElementTouchStart = useCallback((e, element) => {
+    e.stopPropagation()
+    setSelectedElement(element.instanceId)
+    setDragging(element.instanceId)
+    const touch = e.touches[0]
+    const rect = canvasRef.current.getBoundingClientRect()
+    setDragOffset({
+      x: touch.clientX - rect.left - element.x,
+      y: touch.clientY - rect.top - element.y,
+    })
   }, [])
 
   const handleDeleteSelected = () => {
@@ -228,6 +373,8 @@ function App() {
       className="builder-screen"
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
     >
       <header className="builder-header" style={{ '--theme-color': currentProject.color }}>
         <button className="back-btn" onClick={handleBackToMenu}>
@@ -291,6 +438,7 @@ function App() {
                 className="toolbar-item"
                 draggable
                 onDragStart={(e) => handleToolbarDragStart(e, element)}
+                onTouchStart={(e) => handleToolbarTouchStart(e, element)}
               >
                 <span className="toolbar-item-icon">{element.icon}</span>
                 <span className="toolbar-item-name">{element.name}</span>
@@ -316,19 +464,28 @@ function App() {
           {placedElements.map((element) => (
             <div
               key={element.instanceId}
-              className={`placed-element ${selectedElement === element.instanceId ? 'selected' : ''}`}
+              className={`placed-element ${selectedElement === element.instanceId ? 'selected' : ''} ${element.dropping ? 'dropping' : ''} ${SCENE_MAP[element.id] && !element.dropping ? 'no-bg' : ''}`}
               style={{
                 left: element.x,
                 top: element.y,
                 width: element.width * element.scale,
                 height: element.height * element.scale,
-                transform: `rotate(${element.rotation}deg)`,
+                transform: element.dropping ? undefined : `rotate(${element.rotation}deg)`,
               }}
               onMouseDown={(e) => handleElementMouseDown(e, element)}
+              onTouchStart={(e) => handleElementTouchStart(e, element)}
+              onClick={(e) => { e.stopPropagation(); setSelectedElement(element.instanceId); }}
             >
-              <span className="placed-icon" style={{ fontSize: `${24 * element.scale}px` }}>
-                {element.icon}
-              </span>
+              {SCENE_MAP[element.id] && !element.dropping ? (
+                (() => { const Scene = SCENE_MAP[element.id]; return <Scene />; })()
+              ) : (
+                <span
+                  className={`placed-icon ${!element.dropping ? `anim-${element.id}` : ''}`}
+                  style={{ fontSize: `${24 * element.scale}px` }}
+                >
+                  {element.icon}
+                </span>
+              )}
               <span className="placed-label" style={{ fontSize: `${10 * element.scale}px` }}>
                 {element.name}
               </span>
@@ -340,9 +497,15 @@ function App() {
       <footer className="builder-footer">
         <span>Elements placed: {placedElements.length}</span>
         <span className="footer-tip">
-          Drag items to the canvas | Click to select | Use toolbar to edit
+          Drag items to the canvas | Tap to select | Use toolbar to edit
         </span>
       </footer>
+
+      {touchDragElement && touchDragPos && (
+        <div className="touch-drag-ghost" style={{ left: touchDragPos.x - 25, top: touchDragPos.y - 25 }}>
+          <span style={{ fontSize: '28px' }}>{touchDragElement.icon}</span>
+        </div>
+      )}
     </div>
   )
 }
